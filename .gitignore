@@ -1,0 +1,12 @@
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Python server logs
+*.log
+
+# VS Code workspace settings
+.vscode/
+
+# Node dependencies (if you add any later)
+node_modules/

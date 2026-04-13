@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සුභ අලුත් අවුරුද්දක් වේවා | Sinhala New Year Greetings</title>
+    
+    <!-- Google Fonts: Noto Sans Sinhala & Noto Serif Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700&family=Noto+Serif+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold-primary: #FFD700;
+            --gold-dark: #DAA520;
+            --orange-glow: #FF8C00;
+            --red-accent: #FF4500;
+            --deep-blue: #1e3a8a;
+            --sky-blue: #3b82f6;
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-sinhala-serif {
+            font-family: 'Noto Serif Sinhala', serif;
+        }
+
+        .font-sinhala-sans {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+
+        /* Animated Background */
+        .bg-animated {
+            background: linear-gradient(-45deg, #0f172a, #1e3a8a, #312e81, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Gold Gradient Text */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #FFD700, #FFA500, #FF4500, #FFD700, #FFA500);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Glow Animation */
+        @keyframes glow {
+            0%, 100% { 
+                text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700, 0 0 30px #FFA500;
+                filter: brightness(1);
+            }
+            50% { 
+                text-shadow: 0 0 20px #FFA500, 0 0 30px #FF4500, 0 0 40px #FF4500;
+                filter: brightness(1.2);
+            }
+        }
+
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Particle Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 
+                        inset 0 0 20px rgba(255, 215, 0, 0.1);
+        }
+
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.2),
+                        inset 0 0 30px rgba(255, 215, 0, 0.1);
+        }
+
+        /* Input Glow */
+        .input-glow {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            color: #FFD700;
+            transition: all 0.4s ease;
+        }
+
+        .input-glow:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6),
+                        inset 0 0 10px rgba(255, 215, 0, 0.1);
+            transform: scale(1.02);
+        }
+
+        /* Button Styles */
+        .btn-gold {
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF8C00);
+            background-size: 200% auto;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-gold:active {
+            transform: translateY(-1px);
+        }
+
+        /* Share Buttons */
+        .btn-share {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-share:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .btn-whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
+        .btn-facebook { background: linear-gradient(135deg, #1877F2, #0d5cb3); }
+        .btn-copy { background: linear-gradient(135deg, #FFD700, #FFA500); }
+
+        /* Lamp Animation */
+        @keyframes flicker {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .lamp-glow {
+            animation: flicker 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px #FFD700) drop-shadow(0 0 40px #FFA500);
+        }
+
+        /* Typewriter Cursor */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+            color: #FFD700;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Decorative Elements */
+        .decoration-float {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .decoration-float-delayed {
+            animation: float 8s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        /* Pulse Ring */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        .pulse-ring {
+            position: absolute;
+            border: 2px solid #FFD700;
+            border-radius: 50%;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0, 0, 0, 0.9);
+            color: #FFD700;
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: 1px solid #FFD700;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .hero-title { font-size: 2.5rem; }
+            .greeting-text { font-size: 1.8rem; }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            border-top: 3px solid #FFD700;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Image Container */
+        .hero-image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(15, 23, 42, 0.8) 100%);
+            z-index: 1;
+        }
+
+        /* Editable highlight */
+        .editable-name {
+            border-bottom: 2px dashed #FFD700;
+            cursor: text;
+            transition: all 0.3s;
+        }
+
+        .editable-name:hover {
+            background: rgba(255, 215, 0, 0.1);
+            border-bottom-style: solid;
+        }
+
+        .editable-name:focus {
+            outline: none;
+            background: rgba(255, 215, 0, 0.2);
+            border-bottom-style: solid;
+        }
+
+        /* Opening Doors */
+        .door {
+            position: fixed;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #8B4513 100%);
+            z-index: 1000;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+        .door-left {
+            left: 0;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 50%, #8B4513 100%);
+        }
+        .door-right {
+            right: 0;
+            background: linear-gradient(135deg, #A0522D 0%, #8B4513 50%, #A0522D 100%);
+        }
+
+        /* Celebration Items */
+        .celebration-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .celebration-item {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0;
+        }
+
+        .celebration-banner {
+            margin: 0 auto 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 9999px;
+            backdrop-filter: blur(12px);
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.28s ease, transform 0.28s ease;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.1);
+        }
+
+        .celebration-banner.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Neon Text Effect */
+        .neon-text {
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 15px #fff,
+                0 0 20px #00ffff,
+                0 0 35px #00ffff,
+                0 0 40px #00ffff;
+            animation: neon-flicker 2s infinite alternate;
+        }
+
+        @keyframes neon-flicker {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 5px #fff,
+                    0 0 10px #fff,
+                    0 0 15px #fff,
+                    0 0 20px #00ffff,
+                    0 0 35px #00ffff,
+                    0 0 40px #00ffff;
+            }
+            50% { 
+                text-shadow: 
+                    0 0 2px #fff,
+                    0 0 5px #fff,
+                    0 0 10px #fff,
+                    0 0 15px #00ffff,
+                    0 0 25px #00ffff,
+                    0 0 30px #00ffff;
+            }
+        }
+    </style>
+    <style>
+        body { background: #0f172a !important; }
+    </style>
+</head>
+<body class="bg-animated text-white relative">
+
+    <!-- Opening Doors -->
+    <div id="door-left" class="door door-left"></div>
+    <div id="door-right" class="door door-right"></div>
+
+    <!-- Celebration Items -->
+    <div id="celebration-container" class="celebration-container">
+        <div class="celebration-item">🎆</div>
+        <div class="celebration-item">🎇</div>
+        <div class="celebration-item">🎉</div>
+        <div class="celebration-item">✨</div>
+        <div class="celebration-item">🎊</div>
+        <div class="celebration-item">🌟</div>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast font-sinhala-sans">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="toast-message">Link copied!</span>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4">
+        
+        <!-- Hero Section -->
+        <div class="w-full max-w-5xl mx-auto">
+            
+            <!-- Decorative Top Elements -->
+            <div class="flex justify-center gap-8 mb-6 opacity-80">
+                <div class="text-5xl lamp-glow decoration-float">🪔</div>
+                <div class="text-5xl animate-pulse decoration-float-delayed">🌸</div>
+                <div class="text-5xl lamp-glow decoration-float" style="animation-delay: 1s;">🪔</div>
+            </div>
+
+            <!-- Hero Image Section -->
+            <div class="hero-image-container mb-8 transform hover:scale-[1.02] transition-transform duration-500">
+                <img 
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f59e0b'/%3E%3Cstop offset='1' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3Cstyle%3E.text{font-family:Arial,Helvetica,sans-serif;fill:%23fff;font-size:56px;font-weight:800;} .sub{font-family:Arial,Helvetica,sans-serif;fill:%23fff;font-size:24px;} .byline{font-family:Arial,Helvetica,sans-serif;fill:%23ffe066;font-size:20px;} .shape{fill:%23fff;opacity:0.22;} %3C/style%3E%3C/defs%3E%3Crect width='1200' height='400' fill='url(%23g)'/%3E%3Ccircle cx='140' cy='110' r='90' fill='%23fde047'/%3E%3Cpath class='shape' d='M280 320c50-70 120-90 220-90s180 30 260 90'/%3E%3Ccircle cx='960' cy='100' r='50' fill='%23fff' opacity='0.18'/%3E%3Ctext x='70' y='130' class='text'%3Eසුභ අලුත් අවුරුද්දක් වේවා%3C/text%3E%3Ctext x='70' y='200' class='sub'%3EHappy New Year%3C/text%3E%3Ctext x='70' y='240' class='sub'%3Eஇனிய புத்தாண்டு வாழ்த்துக்கள்%3C/text%3E%3Ctext x='70' y='290' class='byline'%3EBy Dilma%3C/text%3E%3C/svg%3E" 
+                    alt="Sinhala New Year Celebration" 
+                    class="w-full h-auto max-h-[400px] object-cover"
+                    onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1200 400\'%3E%3Cdefs%3E%3ClinearGradient id=\'g\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'%3E%3Cstop offset=\'0\' stop-color=\'%23f59e0b\'/%3E%3Cstop offset=\'1\' stop-color=\'%231d4ed8\'/%3E%3C/linearGradient%3E%3Cstyle%3E.text{font-family:Arial,Helvetica,sans-serif;fill:%23fff;font-size:56px;font-weight:800;} .sub{font-family:Arial,Helvetica,sans-serif;fill:%23fff;font-size:24px;} .byline{font-family:Arial,Helvetica,sans-serif;fill:%23ffe066;font-size:20px;} .shape{fill:%23fff;opacity:0.22;} %3C/style%3E%3C/defs%3E%3Crect width=\'1200\' height=\'400\' fill=\'url(%23g)\'/%3E%3Ccircle cx=\'140\' cy=\'110\' r=\'90\' fill=\'%23fde047\'/%3E%3Cpath class=\'shape\' d=\'M280 320c50-70 120-90 220-90s180 30 260 90\'/%3E%3Ccircle cx=\'960\' cy=\'100\' r=\'50\' fill=\'%23fff\' opacity=\'0.18\'/%3E%3Ctext x=\'70\' y=\'130\' class=\'text\'%3E%E0%B7%83%E0%B7%94%E0%B6%B7 %E0%B6%85%E0%B6%BD%E0%B7%94%E0%B6%AD%E0%B7%8A %E0%B6%85%E0%B7%80%E0%B7%94%E0%B6%BB%E0%B7%94%E0%B6%AF%E0%B7%8A%E0%B6%AF%E0%B6%9A%E0%B7%8A %E0%B7%80%E0%B7%9A%E0%B7%80%E0%B7%8F\3C/text%3E%3Ctext x=\'70\' y=\'200\' class=\'sub\'%3EHappy New Year\3C/text%3E%3Ctext x=\'70\' y=\'240\' class=\'sub\'%3E%E0%AE%87%E0%AE%A9%E0%AE%BF%E0%AE%AF %E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AE%8D%E0%AE%A4%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AF%8D %E0%AE%B5%E0%AE%BE%E0%AE%B4%E0%AF%8D%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%B3%E0%AF%8D\3C/text%3E%3Ctext x=\'70\' y=\'290\' class=\'byline\'%3EBy Dilma\3C/text%3E%3C/svg%3E'"
+                >
+            </div>
+
+            <!-- Title Section -->
+            <div class="text-center mb-8 space-y-4">
+                <h1 class="font-sinhala-serif text-5xl md:text-7xl font-bold text-gradient-gold leading-tight hero-title">
+                    සුභ අලුත් අවුරුද්දක් වේවා
+                </h1>                <p class="font-sinhala-sans text-4xl md:text-5xl font-bold text-white neon-text" style="font-family: 'Dancing Script', cursive;">
+                    Happy New Year
+                </p>                <p class="font-sinhala-sans text-xl md:text-2xl text-yellow-200/90 tracking-wider">
+                    Suba Aluth Avuruddak Wewa
+                </p>
+                <div class="flex justify-center gap-2 text-yellow-400/60 text-sm font-sinhala-sans">
+                    <span>✨ නව වසරේ සුභ පැතුම් ✨</span>
+                </div>
+            </div>
+
+            <!-- Input Section (Initial State) -->
+            <div id="input-section" class="max-w-2xl mx-auto">
+                <div class="glass-strong rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                    <!-- Decorative corner elements -->
+                    <div class="absolute top-4 left-4 text-3xl text-yellow-500/30">❋</div>
+                    <div class="absolute top-4 right-4 text-3xl text-yellow-500/30">❋</div>
+                    <div class="absolute bottom-4 left-4 text-3xl text-yellow-500/30">❋</div>
+                    <div class="absolute bottom-4 right-4 text-3xl text-yellow-500/30">❋</div>
+
+                    <div class="relative z-10 space-y-6">
+                        <div class="text-center space-y-2">
+                            <h2 class="font-sinhala-serif text-2xl md:text-3xl text-yellow-300">
+                                ඔබගේ නම ඇතුලත් කරන්න
+                            </h2>
+                            <p class="font-sinhala-sans text-yellow-200/60 text-sm">
+                                Enter your name to generate a personalized wish
+                            </p>
+                        </div>
+
+                        <div class="relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-yellow-600 via-orange-500 to-yellow-600 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                            <input 
+                                type="text" 
+                                id="nameInput" 
+                                class="input-glow relative w-full px-8 py-5 rounded-xl text-xl md:text-2xl text-center font-sinhala-sans placeholder-yellow-700/50 rounded-2xl"
+                                placeholder="ඔබගේ නම ඇතුලත් කරන්න..."
+                                autocomplete="off"
+                                maxlength="30"
+                            >
+                        </div>
+
+                        <button 
+                            onclick="generateWish()" 
+                            id="generateBtn"
+                            class="btn-gold w-full py-4 rounded-full text-black font-bold font-sinhala-sans text-xl flex items-center justify-center gap-3 group"
+                        >
+                            <span>Generate Wish</span>
+                            <i class="fas fa-sparkles group-hover:rotate-12 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Greeting Display Section (Hidden Initially) -->
+            <div id="greeting-section" class="hidden max-w-3xl mx-auto">
+                <div class="glass-strong rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                    <!-- Animated background rings -->
+                    <div class="pulse-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96"></div>
+                    <div class="pulse-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96" style="animation-delay: 1s;"></div>
+
+                    <div class="relative z-10 text-center space-y-8">
+                        <!-- Main Greeting -->
+                        <div class="space-y-4">
+                            <div class="text-6xl mb-4 animate-bounce inline-block">🌸</div>
+                            <h2 id="greeting-text" class="font-sinhala-serif text-4xl md:text-6xl lg:text-7xl font-bold leading-relaxed min-h-[120px] flex items-center justify-center flex-wrap gap-x-3" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">
+                                <!-- Dynamic text injected here -->
+                            </h2>
+                            <span class="cursor-blink text-4xl">|</span>
+                        </div>
+
+                        <!-- Celebration Banner -->
+                        <p id="celebration-banner" class="hidden celebration-banner font-sinhala-sans text-yellow-100 text-lg font-semibold">
+                            Celebrating <span id="celebration-name" class="text-gradient-gold"></span>!
+                        </p>
+
+                        <!-- Editable Name Indicator -->
+                        <p class="font-sinhala-sans text-yellow-300/70 text-sm">
+                            (Click on your name above to edit)
+                        </p>
+
+                        <!-- Share Buttons -->
+                        <div class="space-y-4">
+                            <p class="font-sinhala-sans text-yellow-200/80 text-lg">මෙම පැතුම බෙදාගන්න</p>
+                            <div class="flex flex-wrap justify-center gap-4">
+                                <button onclick="shareWhatsApp()" class="btn-share btn-whatsapp px-6 py-3 rounded-full text-white font-semibold flex items-center gap-2 shadow-lg">
+                                    <i class="fab fa-whatsapp text-xl"></i>
+                                    <span class="font-sinhala-sans">WhatsApp</span>
+                                </button>
+                                <button onclick="shareFacebook()" class="btn-share btn-facebook px-6 py-3 rounded-full text-white font-semibold flex items-center gap-2 shadow-lg">
+                                    <i class="fab fa-facebook-f text-xl"></i>
+                                    <span class="font-sinhala-sans">Facebook</span>
+                                </button>
+                                <button onclick="copyLink()" class="btn-share btn-copy px-6 py-3 rounded-full text-black font-semibold flex items-center gap-2 shadow-lg">
+                                    <i class="fas fa-link text-xl"></i>
+                                    <span class="font-sinhala-sans">Copy Link</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap justify-center gap-4 pt-4 border-t border-yellow-500/20">
+                            <button onclick="resetForm()" class="px-6 py-2 rounded-full border border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 transition-all font-sinhala-sans text-sm flex items-center gap-2">
+                                <i class="fas fa-redo"></i>
+                                නැවත ආරම්භ කරන්න
+                            </button>
+                            <button onclick="toggleMusic()" id="musicBtn" class="px-6 py-2 rounded-full border border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 transition-all font-sinhala-sans text-sm flex items-center gap-2">
+                                <i class="fas fa-music"></i>
+                                <span id="musicText">Music: Off</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-12 text-center space-y-4">
+                <div class="flex justify-center gap-6 text-4xl">
+                    <span class="animate-pulse">🦚</span>
+                    <span class="animate-pulse delay-100">🌺</span>
+                    <span class="animate-pulse delay-200">🦜</span>
+                    <span class="animate-pulse delay-300">🌸</span>
+                </div>
+                <p class="font-sinhala-sans text-yellow-200/50 text-sm">
+                    සුභ අලුත් අවුරුද්දක් වේවා | Happy Sinhala New Year
+                </p>
+                <p class="text-xs text-yellow-200/30 mt-2">
+                    © 2026 Dilma Pratheeshwara. All rights reserved.
+                </p>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        // Particle System
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 4 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.life = 0;
+                this.maxLife = Math.random() * 200 + 100;
+                this.hue = Math.random() * 60 + 30; // Gold to orange range
+                this.brightness = Math.random() * 50 + 50;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life++;
+                
+                // Gentle floating motion
+                this.speedY -= 0.01; // Slight upward drift like sparks
+                
+                if (this.life > this.maxLife || this.x < 0 || this.x > width || this.y < -50) {
+                    this.reset();
+                    this.y = height + 10; // Reset to bottom
+                }
+            }
+            
+            draw() {
+                const opacity = 1 - (this.life / this.maxLife);
+                ctx.fillStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, ${opacity})`;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = `hsla(${this.hue}, 100%, 50%, ${opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        // Create particles
+        for (let i = 0; i < 150; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Application State
+        let currentName = '';
+        let isMusicPlaying = false;
+        let audioContext = null;
+        let oscillator = null;
+
+        // Check URL parameters on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const nameFromUrl = urlParams.get('name');
+            
+            if (nameFromUrl) {
+                currentName = decodeURIComponent(nameFromUrl);
+                showGreeting(currentName, false);
+            } else {
+                gsap.from("#input-section", {
+                    opacity: 0,
+                    y: 30,
+                    duration: 1,
+                    ease: "power3.out",
+                    delay: 0.2
+                });
+            }
+
+            // Open the doors
+            setTimeout(() => {
+                gsap.to("#door-left", {
+                    left: "-50%",
+                    duration: 1.5,
+                    ease: "power2.inOut"
+                });
+                gsap.to("#door-right", {
+                    right: "-50%",
+                    duration: 1.5,
+                    ease: "power2.inOut",
+                    onComplete: () => {
+                        document.getElementById('door-left').style.display = 'none';
+                        document.getElementById('door-right').style.display = 'none';
+
+                        const items = document.querySelectorAll('.celebration-item');
+                        items.forEach((item) => {
+                            item.style.left = Math.random() * 80 + 10 + '%';
+                            item.style.top = Math.random() * 50 + 10 + '%';
+                        });
+                        gsap.from(".celebration-item", {
+                            y: -200,
+                            opacity: 0,
+                            duration: 1,
+                            stagger: 0.3,
+                            ease: "back.out(1.7)"
+                        });
+                    }
+                });
+            }, 500); // Delay to let content load
+        });
+
+        function generateWish() {
+            const input = document.getElementById('nameInput');
+            const name = input.value.trim();
+            
+            if (!name) {
+                // Shake animation for error
+                gsap.to(input, {
+                    x: [-10, 10, -10, 10, 0],
+                    duration: 0.4,
+                    ease: "power2.inOut"
+                });
+                
+                input.placeholder = "කරුණාකර නම ඇතුලත් කරන්න!";
+                input.classList.add('border-red-500');
+                
+                setTimeout(() => {
+                    input.classList.remove('border-red-500');
+                    input.placeholder = "ඔබගේ නම ඇතුලත් කරන්න...";
+                }, 2000);
+                return;
+            }
+            
+            currentName = name;
+            updateURL(name);
+            showGreeting(name, true);
+        }
+
+        function showGreeting(name, animate = true) {
+            const inputSection = document.getElementById('input-section');
+            const greetingSection = document.getElementById('greeting-section');
+            const greetingText = document.getElementById('greeting-text');
+            
+            if (animate) {
+                gsap.to(inputSection, {
+                    opacity: 0,
+                    y: -30,
+                    duration: 0.5,
+                    onComplete: () => {
+                        inputSection.classList.add('hidden');
+                        greetingSection.classList.remove('hidden');
+                        
+                        gsap.fromTo(greetingSection, 
+                            { opacity: 0, y: 30, scale: 0.9 },
+                            { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.7)" }
+                        );
+                        
+                        typeWriterGreeting(name, greetingText);
+                        setTimeout(() => celebrateFriend(name), 700);
+                    }
+                });
+            } else {
+                inputSection.classList.add('hidden');
+                greetingSection.classList.remove('hidden');
+                greetingSection.style.opacity = 1;
+                displayGreetingInstant(name, greetingText);
+                celebrateFriend(name);
+            }
+        }
+
+        function typeWriterGreeting(name, element) {
+            element.innerHTML = '';
+            element.classList.add('animate-glow');
+
+            const prefix = document.createElement('span');
+            prefix.textContent = "සුභ අලුත් අවුරුද්දක් වේවා, ";
+            element.appendChild(prefix);
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'editable-name text-gradient-gold font-bold';
+            nameSpan.contentEditable = true;
+            nameSpan.textContent = name;
+            nameSpan.onblur = () => updateNameFromEdit(nameSpan.innerText);
+            nameSpan.onkeydown = (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    nameSpan.blur();
+                }
+            };
+            element.appendChild(nameSpan);
+
+            const suffix = document.createElement('span');
+            suffix.textContent = " ! 🌸";
+            element.appendChild(suffix);
+
+            gsap.from(element, {
+                opacity: 0,
+                y: 20,
+                duration: 0.8,
+                ease: "power3.out"
+            });
+        }
+
+        function displayGreetingInstant(name, element) {
+            element.innerHTML = '';
+            element.classList.add('animate-glow');
+            
+            const prefix = document.createElement('span');
+            prefix.textContent = "සුභ අලුත් අවුරුද්දක් වේවා, ";
+            element.appendChild(prefix);
+            
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'editable-name text-gradient-gold font-bold';
+            nameSpan.contentEditable = true;
+            nameSpan.textContent = name;
+            nameSpan.onblur = () => updateNameFromEdit(nameSpan.innerText);
+            nameSpan.onkeydown = (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    nameSpan.blur();
+                }
+            };
+            element.appendChild(nameSpan);
+            
+            const suffix = document.createElement('span');
+            suffix.textContent = " ! 🌸";
+            element.appendChild(suffix);
+        }
+
+        function updateNameFromEdit(newName) {
+            newName = newName.trim();
+            if (newName && newName !== currentName) {
+                currentName = newName;
+                updateURL(newName);
+                showToast('Name updated!');
+                
+                // Re-animate with new name
+                const greetingText = document.getElementById('greeting-text');
+                gsap.to(greetingText, {
+                    scale: 1.05,
+                    duration: 0.2,
+                    yoyo: true,
+                    repeat: 1
+                });
+            }
+        }
+
+        function updateURL(name) {
+            const newUrl = `${window.location.pathname}?name=${encodeURIComponent(name)}`;
+            window.history.pushState({ name }, '', newUrl);
+        }
+
+        function resetForm() {
+            const inputSection = document.getElementById('input-section');
+            const greetingSection = document.getElementById('greeting-section');
+            const nameInput = document.getElementById('nameInput');
+            
+            gsap.to(greetingSection, {
+                opacity: 0,
+                y: 30,
+                scale: 0.9,
+                duration: 0.4,
+                onComplete: () => {
+                    greetingSection.classList.add('hidden');
+                    inputSection.classList.remove('hidden');
+                    nameInput.value = '';
+                    currentName = '';
+                    
+                    // Clear URL
+                    window.history.pushState({}, '', window.location.pathname);
+                    
+                    gsap.fromTo(inputSection,
+                        { opacity: 0, y: -30 },
+                        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }
+                    );
+                }
+            });
+        }
+
+        // Share Functions
+        function shareWhatsApp() {
+            const text = `🌸 සුභ අලුත් අවුරුද්දක් වේවා, ${currentName}! 🌸\n\nCheck out this beautiful Avurudu wish:\n${window.location.href}`;
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        function shareFacebook() {
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
+            window.open(url, '_blank', 'width=600,height=400');
+        }
+
+        function copyLink() {
+            celebrateFriend(currentName);
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast('Link copied to clipboard!');
+            }).catch(() => {
+                // Fallback
+                const input = document.createElement('input');
+                input.value = window.location.href;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                showToast('Link copied to clipboard!');
+            });
+        }
+
+        function celebrateFriend(name) {
+            if (!name) return;
+            const banner = document.getElementById('celebration-banner');
+            const bannerName = document.getElementById('celebration-name');
+            bannerName.textContent = name;
+            banner.classList.add('show');
+            banner.classList.remove('hidden');
+
+            gsap.fromTo(banner, { y: -10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out' });
+
+            const emojis = ['🎉', '✨', '🎊', '🌟', '🥳', '🎆'];
+            const celebrationArea = document.getElementById('celebration-container');
+            for (let i = 0; i < 8; i++) {
+                const item = document.createElement('div');
+                item.className = 'celebration-item';
+                item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                item.style.left = Math.random() * 80 + 10 + '%';
+                item.style.top = Math.random() * 20 + 5 + '%';
+                celebrationArea.appendChild(item);
+
+                gsap.fromTo(item,
+                    { y: -30, opacity: 0, scale: 0.5 },
+                    { y: 200 + Math.random() * 80, opacity: 1, scale: 1.1, duration: 1.2, ease: 'power2.out', delay: i * 0.08, onComplete: () => {
+                        gsap.to(item, { opacity: 0, y: item.offsetTop + 80, duration: 0.6, delay: 0.2, onComplete: () => item.remove() });
+                    }});
+            }
+
+            setTimeout(() => {
+                banner.classList.remove('show');
+                setTimeout(() => banner.classList.add('hidden'), 300);
+            }, 2500);
+        }
+
+        window.celebrateFriend = celebrateFriend;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Music Toggle (Simulated)
+        function toggleMusic() {
+            isMusicPlaying = !isMusicPlaying;
+            const btn = document.getElementById('musicBtn');
+            const text = document.getElementById('musicText');
+            const icon = btn.querySelector('i');
+            
+            if (isMusicPlaying) {
+                text.textContent = 'Music: On';
+                icon.className = 'fas fa-volume-up';
+                btn.classList.add('bg-yellow-500/20');
+                
+                // Create simple ambient sound using Web Audio API
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                
+                // Create oscillator for ambient drone
+                oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 200; // Low drone
+                gainNode.gain.value = 0.05; // Very quiet
+                
+                oscillator.start();
+                
+                // Fade in
+                gainNode.gain.exponentialRampToValueAtTime(0.1, audioContext.currentTime + 2);
+                
+            } else {
+                text.textContent = 'Music: Off';
+                icon.className = 'fas fa-music';
+                btn.classList.remove('bg-yellow-500/20');
+                
+                if (oscillator) {
+                    oscillator.stop();
+                    oscillator = null;
+                }
+            }
+        }
+
+        // Enter key support
+        document.getElementById('nameInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                generateWish();
+            }
+        });
+
+        // Initial animations
+        gsap.from("h1", {
+            y: -50,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out",
+            delay: 0.2
+        });
+
+        gsap.from(".hero-image-container", {
+            scale: 0.8,
+            opacity: 0,
+            duration: 1,
+            ease: "power2.out",
+            delay: 0.4
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', (e) => {
+            if (e.state && e.state.name) {
+                currentName = e.state.name;
+                showGreeting(currentName, false);
+            } else {
+                resetForm();
+            }
+        });
+    </script>
+</body>
+</html>
